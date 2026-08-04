@@ -39,7 +39,7 @@ gem "globalize", "~> 7.0"
 gem "aws-sdk-s3", require: false
 
 # Paperclip-compatible uploads on modern Rails
-gem "kt-paperclip", "~> 7.2"
+gem "kt-paperclip", "~> 8.0"
 
 # Env
 gem "dotenv-rails", groups: [ :development, :test ]
