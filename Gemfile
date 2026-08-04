@@ -22,7 +22,7 @@ gem "thruster", require: false
 gem "image_processing", "~> 1.2"
 
 # Auth & roles
-gem "devise", "~> 4.9"
+gem "devise", "~> 5.0"
 gem "rolify", "~> 6.0"
 
 # Domain features (modern replacements)
