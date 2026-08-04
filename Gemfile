@@ -33,7 +33,7 @@ gem "simple_form", "~> 5.3"
 gem "cocoon"
 gem "country_select", "~> 9.0"
 gem "geocoder", "~> 1.8"
-gem "money-rails", "~> 2.0"
+gem "money-rails", "~> 3.0"
 gem "pg_search", "~> 2.3"
 gem "globalize", "~> 7.0"
 gem "aws-sdk-s3", require: false
