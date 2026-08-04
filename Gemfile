@@ -27,7 +27,7 @@ gem "rolify", "~> 6.0"
 
 # Domain features (modern replacements)
 gem "friendly_id", "~> 5.5"
-gem "ancestry", "~> 4.3"
+gem "ancestry", "~> 5.1"
 gem "kaminari", "~> 1.2"
 gem "simple_form", "~> 5.3"
 gem "cocoon"
