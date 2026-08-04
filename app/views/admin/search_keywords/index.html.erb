@@ -1,0 +1,23 @@
+<h1>Listing Search Results</h1>
+<div class="dataTable_wrapper">
+  <table width="100%" class="table table-striped table-bordered table-hover" id="dataTables-vendors">
+    <thead>
+        <tr>
+            <th>Search Words</th>
+            <th>Count</th>
+            <th>Customer ID</th>
+            <th>IP Address</th>
+        </tr>
+    </thead>
+    <tbody>
+          <% @searchkeywords.each do |searchkeyword| %>          
+              <tr class="odd gradeX">
+                  <td><%= searchkeyword.content %></td>
+                  <td><%= searchkeyword.count %></td>
+                  <td><%= searchkeyword.customer_id %></td>
+                  <td><%= searchkeyword.IPaddress %></td>
+              </tr>
+            <%end%>                                                           
+    </tbody>
+  </table>
+</div>

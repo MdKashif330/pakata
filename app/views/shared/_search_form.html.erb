@@ -1,0 +1,24 @@
+<%= form_tag('/products', method: :get, id: "search_form", class: "ps-form--quick-search" ) do %>
+    <% if categories.length > 0 %>
+    <div class="form-group--icon"><i class="icon-chevron-down"></i>
+        <select class="form-control">
+            <option value="0" selected="selected">All</option>
+            <% categories.each do |parent_cat| %>
+            <option class="level-0" value="<%=parent_cat.id %>"><%= parent_cat.name %></option>
+            <% parent_cat.children.each do |first_cat| %>
+            <option class="level-1" value="<%=first_cat.id %>">&nbsp<%= first_cat.name %></option>
+            <% first_cat.children.each do |second_cat| %>
+            <option class="level-2" value="<%=second_cat.id %>">&nbsp&nbsp<%= second_cat.name %></option>
+            <% end %>
+            <% end %>
+            <% end %>
+        </select>
+    </div>
+    <% end %>
+    <%= text_field_tag :search, nil, class: 'form-control',  placeholder: "I'm shopping for..." %>
+    <%= hidden_field_tag :latitude, {}, value: "", id: "latitude" %>
+    <%= hidden_field_tag :longitude, {}, value: "", id: "longitude" %>
+    <%= hidden_field_tag :category_id, {}, value: "", id: "longitude" %>
+    
+    <button type="submit"> Search </button>
+<% end %>

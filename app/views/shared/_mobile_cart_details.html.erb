@@ -1,0 +1,24 @@
+<div class="ps-cart--mini"><a class="header__extra" href="#"><i class="icon-bag2"></i><span><i>0</i></span></a>
+    <% if order.present? %>
+    <div class="ps-cart__content">
+        <div class="ps-cart__items">
+            <% order.line_items.each do |item| %>
+            <% if item.product.present? %>
+            <div class="ps-product--cart-mobile">
+                <div class="ps-product__thumbnail"><a href="#"><img src="<%= item.product.images.first.avatar.url(:thumbnail) rescue '' %>" alt=""></a></div>
+                <div class="ps-product__content"><a class="ps-product__remove" href="#"><i class="icon-cross"></i></a><a href="/products/<% item.product.id  %>"><%= item.get_name %></a>
+                    <p><strong>Sold by:</strong> YOUNG SHOP</p><small><%= item.quantity %> x <%= show_price(item.price) %></small>
+                </div>
+            </div>
+            <% end %>
+            <% end %>
+        </div>
+        <div class="ps-cart__footer">
+            <% if order and order.line_items.present? %>
+            <h3>Sub Total:<strong>Rs<%= show_price(order.sub_total) %></strong></h3>
+            <% end %>
+            <figure><a class="ps-btn" href="/carts">View Cart</a><a class="ps-btn" href="/checkout">Checkout</a></figure>
+        </div>
+    </div>
+    <% end %>
+</div>

@@ -1,0 +1,140 @@
+<%= render :partial=> 'shared/newsletter' %>
+
+<% if @footer_type == 'narrow' %>
+<footer class="ps-footer">
+    <div class="container">
+        <div class="ps-footer__widgets">
+            <aside class="widget widget_footer widget_contact-us">
+                <h4 class="widget-title">Contact us</h4>
+                <div class="widget_content">
+                    <p>Call us 24/7</p>
+                    <h3><i class="fa fa-whatsapp"></i>&nbsp<a href= "https://wa.me/<%= whatsapp_mobile_number %>"><%= business_mobile_number %></h3></a>
+                    <p><%= business_address %><br><a href="/"><span class="__cf_email__" data-cfemail="caa9a5a4beaba9be8aa7abb8beacbfb8b3e4a9a5"><%= business_email %></span></a></p>
+                    <ul class="ps-list--social">
+                        <li><a class="facebook" href="#"><i class="fa fa-facebook"></i></a></li>
+                        <li><a class="twitter" href="#"><i class="fa fa-twitter"></i></a></li>
+                        <li><a class="google-plus" href="#"><i class="fa fa-google-plus"></i></a></li>
+                        <li><a class="instagram" href="#"><i class="fa fa-instagram"></i></a></li>
+                    </ul>
+                </div>
+            </aside>
+            <aside class="widget widget_footer">
+                <h4 class="widget-title">Quick links</h4>
+                <ul class="ps-list--link">
+                    <li><a href="#">Policy</a></li>
+                    <li><a href="#">Term & Condition</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Return</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </aside>
+            <aside class="widget widget_footer">
+                <h4 class="widget-title">Company</h4>
+                <ul class="ps-list--link">
+                    <li><a href="contact-us">About Us</a></li>
+                    <li><a href="#">Affilate</a></li>
+                    <li><a href="#">Career</a></li>
+                    <li><a href="contact-us">Contact</a></li>
+                </ul>
+            </aside>
+            <aside class="widget widget_footer">
+                <h4 class="widget-title">Bussiness</h4>
+                <ul class="ps-list--link">
+                    <li><a href="#">Our Press</a></li>
+                    <li><a href="checkout">Checkout</a></li>
+                    <li><a href="my-account.html">My account</a></li>
+                    <li><a href="products">Shop</a></li>
+                </ul>
+            </aside>
+        </div>
+
+        <div class="ps-footer__copyright">
+            <p>© 2021 <%= business_name %>. All Rights Reserved</p>
+            <p>
+                <span>We Using Safe Payment For:</span>
+                <a href="#"><%= image_tag(asset_path 'theme/payment-method/1.jpg') %></a>
+                <a href="#"><%= image_tag(asset_path 'theme/payment-method/2.jpg') %></a>
+                <a href="#"><%= image_tag(asset_path 'theme/payment-method/3.jpg') %></a>
+                <a href="#"><%= image_tag(asset_path 'theme/payment-method/4.jpg') %></a>
+                <a href="#"><%= image_tag(asset_path 'theme/payment-method/5.jpg') %></a>
+            </p>
+        </div>
+    </div>
+</footer>
+<% end %>
+
+<% if @footer_type == 'wide' %>
+<footer class="ps-footer">
+    <div class="ps-container">
+        <div class="ps-footer__widgets">
+            <aside class="widget widget_footer widget_contact-us">
+                <h4 class="widget-title">Contact us</h4>
+                <div class="widget_content">
+                    <p>Call us 24/7</p>
+                    <h3><i class="fa fa-whatsapp"></i>&nbsp<a href= "https://wa.me/<%= whatsapp_mobile_number %>"><%= business_mobile_number %></h3></a>
+                    <p><%= business_address %><br><a href="http://nouthemes.net/cdn-cgi/l/email-protection#6605090812070512260b0714120013141f480509"><span class="__cf_email__" data-cfemail="70131f1e04111304301d1102041605">[email&#160;protected]</span>ry.co</a></p>
+                    <ul class="ps-list--social">
+                        <li><a class="facebook" href="#"><i class="fa fa-facebook"></i></a></li>
+                        <li><a class="twitter" href="#"><i class="fa fa-twitter"></i></a></li>
+                        <li><a class="google-plus" href="#"><i class="fa fa-google-plus"></i></a></li>
+                        <li><a class="instagram" href="#"><i class="fa fa-instagram"></i></a></li>
+                    </ul>
+                </div>
+            </aside>
+            <aside class="widget widget_footer">
+                <h4 class="widget-title">Quick links</h4>
+                <ul class="ps-list--link">
+                    <li><a href="#">Policy</a></li>
+                    <li><a href="#">Term & Condition</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Return</a></li>
+                    <li><a href="faqs.html">FAQs</a></li>
+                </ul>
+            </aside>
+            <aside class="widget widget_footer">
+                <h4 class="widget-title">Company</h4>
+                <ul class="ps-list--link">
+                    <li><a href="contact-us">About Us</a></li>
+                    <li><a href="#">Affilate</a></li>
+                    <li><a href="#">Career</a></li>
+                    <li><a href="contact-us">Contact</a></li>
+                </ul>
+            </aside>
+            <aside class="widget widget_footer">
+                <h4 class="widget-title">Bussiness</h4>
+                <ul class="ps-list--link">
+                    <li><a href="#">Our Press</a></li>
+                    <li><a href="checkout">Checkout</a></li>
+                    <li><a href="my-account.html">My account</a></li>
+                    <li><a href="products">Shop</a></li>
+                </ul>
+            </aside>
+        </div>
+        <div class="ps-footer__links">
+            <% @parent_categories.each do |parent_cat| %>
+            <p>
+                <strong><%= parent_cat.name %>:</strong>
+                <% if parent_cat.children.length > 0 %>
+                <% parent_cat.children[0..7].each do |first_sub_cat| %>
+                <a href="#"><%= first_sub_cat.name %></a>
+                <% end %>
+                <% end %>
+            </p>
+            <% end %>
+        </div>
+        <div class="ps-footer__copyright">
+            <p>© 2021 <%= business_name %>. All Rights Reserved</p>
+            <p>
+                <span>We Using Safe Payment For:</span>
+                <a href="#"><%= image_tag(asset_path 'theme/payment-method/1.jpg') %></a>
+                <a href="#"><%= image_tag(asset_path 'theme/payment-method/2.jpg') %></a>
+                <a href="#"><%= image_tag(asset_path 'theme/payment-method/3.jpg') %></a>
+                <a href="#"><%= image_tag(asset_path 'theme/payment-method/4.jpg') %></a>
+                <a href="#"><%= image_tag(asset_path 'theme/payment-method/5.jpg') %></a>
+            </p>
+        </div>
+    </div>
+</footer>
+<% end %>
+
+<%= render :partial => "/shared/scripts" %>

@@ -1,0 +1,38 @@
+<div class="ps-shopping-product">
+    <div class="row">
+        <% products.each do |product| %>
+        <div class="col-xl-2 col-lg-4 col-md-4 col-sm-6 col-6 ">
+            <div class="ps-product product_card_view">
+                <div class="ps-product__thumbnail">
+                    <a href="<%=product_path(product.slug)%>">
+                        <img src="<%= product.images.first.avatar.url(:original) rescue ''%>" alt="">
+                    </a>
+                    <% if product.discounted_price? %>
+                    <div class="ps-product__badge">-<%= product.discount_percentage %>%</div>
+                    <% end %>
+                    <!--
+                    <div class="ps-product__badge hot">hot</div>
+                    <div class="ps-product__badge out-stock">Out Of Stock</div>
+                -->
+                    <ul class="ps-product__actions">
+                        <li><a class="<%= product.slug %>" data-placement="top" title="Quick View" onclick="getProductDetail(this)"><i class="icon-eye"></i></a></li>
+                        <li><a href="<%=product_path(product.slug)%>" data-toggle="tooltip" data-placement="top" title="Read More"><i class="icon-bag2"></i></a></li>
+                        <li><a href="#" data-toggle="tooltip" data-placement="top" title="Add to Whishlist"><i class="icon-heart"></i></a></li>
+                        <li><a href="#" data-toggle="tooltip" data-placement="top" title="Compare"><i class="icon-chart-bars"></i></a></li>
+                    </ul>
+                </div>
+                <div class="ps-product__container"><a class="ps-product__vendor" href="#"><%= product.store.name%></a>
+                    <div class="ps-product__content"><a class="ps-product__title" href="<%=product_path(product.slug)%>"><%= product.name %></a>
+                        <p class="ps-product__price"><%= show_price(product.display_price) %></p>
+                        <!--<p class="ps-product__price sale">$32.99 <del>$41.00 </del></p>-->
+                    </div>
+                    <div class="ps-product__content hover"><a class="ps-product__title" href="<%=product_path(product.slug)%>"><%= product.name %></a>
+                        <p class="ps-product__price"><%= show_price(product.display_price) %></p>
+                        <!--<p class="ps-product__price sale">$32.99 <del>$41.00 </del></p>-->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <% end %>
+    </div>
+</div>

@@ -1,0 +1,138 @@
+<% @order = @current_order%>
+<div class="ps-page--simple">
+    <div class="ps-checkout ps-section--shopping">
+        <div class="container">
+            <div class="ps-section__header">
+                <h1>Checkout details</h1>
+            </div>
+            <div class="ps-section__content">
+                <%= form_for @order, :url => checkout_details_path, html: {"data-parsley-validate" => true} do |f| %>
+                <div class="row">
+                    <div class="col-xl-7 col-lg-8 col-md-12 col-sm-12">
+                        <div class="ps-form__billing-info">
+                            <h3 class="ps-form__heading">Billing Details</h3>
+                            <div class="form-group">
+                                <label>Email Address*</label>
+                                <div class="form-group__content">
+                                    <%= f.text_field :email, :class=>"form-control", :placeholder=>"Email Address", :value=>current_customer.try(:email)  %>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Contact Number*</label>
+                                <div class="form-group__content">
+                                    <%= f.phone_field :phone, :class=>"form-control", :placeholder=>"Mobile Number", :value=>current_customer.try(:mobile_number) , :required=>true %>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ps-form__billing-info">
+                            <h3 class="ps-form__heading">Delivery Details</h3>
+                            <div class="form-group">
+                                <label>First Name*</label>
+                                <div class="form-group__content">
+                                    <%= f.text_field :first_name, :class=>"form-control", :placeholder=>"First Name", :value=>current_customer.try(:first_name) , :required=>true %>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name*</label>
+                                <div class="form-group__content">
+                                    <%= f.text_field :last_name, :class=>"form-control", :placeholder=>"Last Name", :value=>current_customer.try(:last_name) , :required=>true %>
+                                </div>
+                            </div>
+                            <%= f.fields_for :address do |add| %>
+                            <div class="form-group">
+                                <label>Address*</label>
+                                <div class="form-group__content">
+                                    <%= add.text_field :address, :class=>"form-control", :placeholder=>"address", :value=>current_customer.addresses.first.try(:address) , :required=>true %>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-md-4">
+                                    <label>Country*</label>
+                                    <div class="form-group__content">
+                                        <%= add.text_field :country, :class=>"form-control", :placeholder=>"address", :value=>current_customer.addresses.first.try(:country) , :required=>true %>
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-4">
+                                    <label>State*</label>
+                                    <div class="form-group__content">
+                                        <%= add.text_field :country_state, :class=>"form-control", :placeholder=>"address", :value=>current_customer.addresses.first.try(:country_state) , :required=>true %>
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-4">
+                                    <label>City*</label>
+                                    <div class="form-group__content">
+                                        <%= add.text_field :city, :class=>"form-control", :placeholder=>"address", :value=>current_customer.addresses.first.try(:city) , :required=>true %>
+                                    </div>
+                                </div>
+                            </div>
+                            <% end %>
+                        </div>
+                        <div class="ps-form__billing-info">
+                            <h3 class="ps-form__heading">Order Details</h3>
+                            <div class="form-group">
+                                <label>Order Notes</label>
+                                <div class="form-group__content">
+                                    <%= f.text_area :order_notes, :class=>"form-control", :placeholder=>"Order Notes" %>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Payment Method: <strong>Cash on Delievery</strong></label>
+                                <div class="form-group__content">
+                                    <input type="checkbox" required><strong>I agree to the terms of use</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <% if @current_order and @current_order.line_items.present? %>
+                    <div class="col-xl-5 col-lg-4 col-md-12 col-sm-12  ">
+                        <div class="ps-form__total">
+                            <h3 class="ps-form__heading">Your Order Summary</h3>
+                            <div class="content">
+                                <div class="ps-block--checkout-total">
+                                    <div class="ps-block__header">
+                                        <p>Product</p>
+                                        <p>Total</p>
+                                    </div>
+                                    <div class="ps-block__content">
+                                        <table class="table ps-block__products">
+                                            <tbody>
+                                                <% @current_order.line_items.each do |item| %>
+                                                <tr>
+                                                    <td><a href="<%=product_path(item.product.slug)%>"><%= item.get_name %> × <%= item.quantity %></a>
+                                                        <p>Sold By: <strong><%= item.product.store_name %></strong></p>
+                                                    </td>
+                                                    <td><%= show_price(item.price) %></td>
+                                                </tr>
+                                                <% end %>
+                                            </tbody>
+                                        </table>
+                                        <h4 class="ps-block__title">Subtotal <span><%= show_price(@current_order.sub_total) %></span></h4>
+                                        <div class="ps-block__shippings">
+                                            <% @current_order.stores.each do |store| %>
+                                            <figure>
+                                                <h4><%= store.name %> Shipping</h4>
+                                                <% if @current_order.get_delivery(store) == 0 %>
+                                                <p>Free Shipping</p>
+                                                <%else%>
+                                                <p><%= @current_order.get_delivery(store)%> shipping</p>
+                                                <%end%>
+                                            </figure>
+                                            <hr>
+                                            <% end %>
+                                        </div>
+                                        <h3>Total <span><%= show_price(@current_order.total_price)%></span></h3>
+                                    </div>
+                                </div>
+                                <button class="ps-btn ps-btn--fullwidth" type="submit">Order Now!</button>
+                            </div>
+                        </div>
+                    </div>
+                    <% end%>
+
+                </div>
+                <% end %>
+            </div>
+        </div>
+    </div>
+</div>

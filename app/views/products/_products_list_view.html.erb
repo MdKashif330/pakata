@@ -1,0 +1,34 @@
+<div class="ps-shopping-product">
+    <% products.each do |product| %>
+    <div class="ps-product ps-product--wide product_list_view">
+        <input id="product_id" style="display: none;" type="text" value="<%= product.id%>">
+        <div class="ps-product__thumbnail"><a href="<%=product_path(product.slug)%>"><img src="<%= product.images.first.avatar.url(:original) rescue ''%>" alt=""></a>
+            <% if product.discounted_price? %>
+            <div class="ps-product__badge">-<%= product.discount_percentage %>%</div>
+            <% end %>
+            <!--
+                <div class="ps-product__badge hot">hot</div>
+                <div class="ps-product__badge out-stock">Out Of Stock</div>
+            -->
+        </div>
+        <div class="ps-product__container">
+            <div class="ps-product__content"><a class="ps-product__title" href="<%=product_path(product.slug)%>"><%= product.name %></a>
+                <p class="ps-product__vendor">Showcased By: <a href="#"><%= product.user.name%></a></p>
+                <ul class="ps-product__desc">
+                    <% if product.key_points.present? %>
+                    <%= product.key_points.html_safe %>
+                    <% end %>
+                </ul>
+            </div>
+            <div class="ps-product__shopping">
+                <p class="ps-product__price"><%= show_price(product.display_price) %></p><a class="ps-btn" href="#" onclick="add_cart_line_item(event, <%= product.id %>)">Add to cart</a>
+                <!--<p class="ps-product__price sale">$100.99 <del>$106.00 </del></p><a class="ps-btn" href="#">Add to cart</a>-->
+                <ul class="ps-product__actions">
+                    <li><a href="#"><i class="icon-heart"></i> Wishlist</a></li>
+                    <li><a href="#"><i class="icon-chart-bars"></i> Compare</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <% end %>
+</div>

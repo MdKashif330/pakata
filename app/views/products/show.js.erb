@@ -1,0 +1,18 @@
+$('#product_quickview_content').html('<%=j render partial: "shared/modals/product_quickview", locals: { product: @product } %> ');
+
+setTimeout(function() { 
+    $('#product-quickview').modal('show');
+    setTimeout(function() { 
+        $('.ps-product--quickview .ps-product__images').slick({
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            fade: true,
+            dots: false,
+            arrows: true,
+            infinite: false,
+            prevArrow: "<a href='#'><i class='fa fa-angle-left'></i></a>",
+            nextArrow: "<a href='#'><i class='fa fa-angle-right'></i></a>",
+        });
+    }, 200);
+}, 100);
+

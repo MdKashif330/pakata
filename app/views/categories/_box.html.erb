@@ -1,0 +1,21 @@
+<div class="ps-block--categories-box">
+    <div class="ps-block__header">
+        <h3><%= category.name %></h3>
+        <ul>
+            <li><a href="products">New Arrivals</a></li>
+            <li><a href="products">Best Seller</a></li>
+        </ul>
+    </div>
+    <div class="ps-block__content">
+        <div class="ps-block__banner"><img src="assets/theme/categories/electronic/large.jpg" alt=""></div>
+        <% if category.children.length > 0 %>
+        <% category.children[0..6].each do |first_sub_cat| %>
+        <div class="ps-block__item">
+            <a class="ps-block__overlay" href="products?category_id=<%= first_sub_cat.slug %>"></a>
+            <img src="assets/theme/categories/electronic/1.jpg" alt="">
+            <p><%= first_sub_cat.name %> </p><span><%= first_sub_cat.products.length %> Items</span>
+        </div>
+        <% end %>
+        <% end %>
+    </div>
+</div>

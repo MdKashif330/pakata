@@ -1,0 +1,28 @@
+<div class="menu--product-categories">
+    <div class="menu__toggle"><i class="icon-menu"></i><span><%= title %></span></div>
+    <div class="menu__content">
+        <ul class="menu--dropdown">
+            <% categories.each do |parent_cat| %>
+            <li class="current-menu-item menu-item-has-children has-mega-menu">
+                <a href="products?category_id=<%= parent_cat.slug %>"><i class="icon-star"></i><%= parent_cat.name %></a>
+                <% if parent_cat.children.length > 0 %>
+                <div class="mega-menu">
+                    <% parent_cat.children.each do |first_sub_cat| %>
+                    <div class="mega-menu__column">
+                        <h4><%= first_sub_cat.name %><span class="sub-toggle"></span></h4>
+                        <% if first_sub_cat.children.length > 0 %>
+                        <ul class="mega-menu__list">
+                            <% first_sub_cat.children.each do |second_sub_cat| %>
+                            <li class="current-menu-item"><a href="products?category_id=<%= second_sub_cat.slug %>"><%= second_sub_cat.name %></a></li>
+                            <% end %>
+                        </ul>
+                        <% end %>
+                    </div>
+                    <% end %>
+                </div>
+                <% end %>
+            </li>
+            <% end %>
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,2 @@
+class ProPoint < ApplicationRecord
+end

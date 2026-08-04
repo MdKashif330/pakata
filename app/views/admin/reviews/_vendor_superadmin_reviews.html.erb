@@ -1,0 +1,35 @@
+<div class="dataTable_wrapper">
+  <table width="100%" class="table table-striped table-bordered table-hover" id="dataTables-vendors">
+    <thead>
+      <tr>
+        <th style="display: none;"></th>
+        <th>Product</th>
+        <th>Comment</th>
+        <th>Rate</th>
+      </tr>
+    </thead>
+    <tbody>
+
+          <% @reviews.each do |review| %>
+              <tr class="odd gradeX">
+                <td style="display: none;"></td>
+                <td><%= review.product.name rescue ''%></td>
+                <td class="center"><%= review.comment rescue '' %></td>
+                <td><%= review.rate rescue ''%></td>
+              </tr>
+          <%end%>                                                                
+    </tbody>
+  </table>
+
+</div>
+<!-- /.table-responsive -->
+<script>
+    $(document).ready(function() {
+        $('#dataTables-vendors').DataTable({
+                responsive: true,
+                pageLength: 50,
+                autoWidth: false
+
+        });
+    });
+</script>

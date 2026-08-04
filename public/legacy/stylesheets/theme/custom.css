@@ -1,0 +1,44 @@
+.ps-page--simple .ps-section__content tr td:not(:first-child){
+    text-align: center;
+}
+.page-checkout-details{
+    margin: 10px 0px;
+}
+
+.products_list_images img{
+    width: 150px;
+    height: 150px;
+}
+
+.product_list_view img{
+    width: 210px;
+    height: 210px;
+}
+
+.product_card_view img{
+    width: 150px;
+    height: 150px;
+}
+
+.related_product_listing img{
+    width: 203px;
+    height: 203px;
+}
+
+.category_product_view img{
+    width: 166px;
+    height: 166px;
+}
+
+.aside_branch_products_view img{
+    width: 206px;
+    height: 206px;
+}
+
+.padding_25{
+    padding: 25px 0 !important;
+}
+.header__left .ps-logo img{
+    width: 210px;
+    height: 52px;
+}

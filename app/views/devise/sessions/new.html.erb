@@ -1,0 +1,58 @@
+<div class="ps-page--my-account">
+    <div class="ps-breadcrumb">
+        <div class="container">
+            <ul class="breadcrumb">
+                <li><a href="/">Home</a></li>
+                <li>My account</li>
+            </ul>
+        </div>
+    </div>
+    <div class="ps-my-account">
+        <div class="container">
+            <%= simple_form_for(resource, as: resource_name, url: session_path(resource_name), :html=> { class: 'ps-form--account ps-tab-root' } ) do |f| %>
+            <%= f.error_notification %>
+            <%= content_tag(:div, flash[:error], :id => "flash_error") if flash[:error] %>
+            <%= content_tag(:div, flash[:notice], :id => "flash_notice") if flash[:notice] %>
+            <%= content_tag(:div, flash[:alert], :id => "flash_alert") if flash[:alert] %>
+
+            <ul class="ps-tab-list">
+                <li class="active"><a>Login</a></li>
+            </ul>
+            <div class="ps-tabs">
+                <div class="ps-tab active" id="sign-in">
+                    <div class="ps-form__content">
+                        <h5>Log In Your Account</h5>
+                        <div class="form-group">
+                            <%= f.email_field :email, required: true, class: 'form-control' %>
+                        </div>
+                        <div class="form-group form-forgot">
+                            <%= f.password_field :password, required: false, class: 'form-control' %>
+                            <% if devise_mapping.recoverable? && controller_name != 'passwords' && controller_name != 'registrations' %>
+                            <%= link_to "Forgot?", new_password_path(resource_name) %>
+                            <% end %>
+                        </div>
+                        <div class="form-group">
+                            <div class="ps-checkbox">
+                                <input class="form-control" type="checkbox" id="remember-me" name="remember-me">
+                                <label for="remember-me">Rememeber me</label>
+                            </div>
+                        </div>
+                        <div class="form-group submtit">
+                            <%= f.button :button, "Login", type: :submit, :class =>'btn ps-btn ps-btn--fullwidth'%>
+                        </div>
+                    </div>
+                    <div class="ps-form__footer">
+                        <p>Connect with:</p>
+                        <ul class="ps-list--social">
+                            <li><a class="facebook" href="#"><i class="fa fa-facebook"></i></a></li>
+                            <li><a class="google" href="#"><i class="fa fa-google-plus"></i></a></li>
+                            <li><a class="twitter" href="#"><i class="fa fa-twitter"></i></a></li>
+                            <li><a class="instagram" href="#"><i class="fa fa-instagram"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <% end %>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,16 @@
+<% if flash.any? %>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      <% flash.each do |type, message| %>
+        console.log(<%= { type: type.to_s, message: message.to_s }.to_json.html_safe %>);
+      <% end %>
+    });
+  </script>
+  <div class="ps-flash-messages" style="position:fixed;top:1rem;right:1rem;z-index:9999;">
+    <% flash.each do |type, message| %>
+      <div class="alert alert-<%= type == 'notice' ? 'success' : (type == 'alert' ? 'danger' : type) %>" style="background:#fff;border:1px solid #ddd;padding:.75rem 1rem;margin-bottom:.5rem;box-shadow:0 2px 8px rgba(0,0,0,.1);">
+        <%= message %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

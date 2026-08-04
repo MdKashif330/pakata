@@ -1,0 +1,30 @@
+<h1>Listing Admin Promotions</h1>
+<div class="dataTable_wrapper">
+  <table width="100%" class="table table-striped table-bordered table-hover" id="dataTables-vendors">
+    <thead>
+        <tr>
+            <th style="display: none;"></th>
+            <th>Code</th>
+            <th>Tools</th>
+        </tr>
+    </thead>
+    <tbody>
+          <% @admin_promotions.each do |admin_promotion| %>          
+              <tr class="odd gradeX">
+                 <td style="display: none;"></td>
+                 <td><%= admin_promotion.code rescue ''%></td>
+                  <td>
+                   <span>
+                    <%= link_to '', edit_admin_promotion_path(admin_promotion), class: "edit fa fa-edit icon_link with-tip no-text", title: "edit" %>
+                   </span>
+                   <span>
+                      <%= link_to '', admin_promotion, method: :delete, data: { confirm: 'Are you sure?' }, class: "fa fa-trash icon_link with-tip no-text" %>
+                     </span>
+                  </td>
+              </tr>
+            <%end%>                                                           
+    </tbody>
+  </table>
+</div>
+
+<%= link_to 'New Promotion', new_admin_promotion_path %>

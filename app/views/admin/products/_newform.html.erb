@@ -1,0 +1,142 @@
+<div class="row">
+    <div class="col-lg-12">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                Product Form
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <%= form_for(@admin_product) do |f| %>
+                            <div class="form-group">
+                                <label>Product ID (SKU)</label>
+                                <%= f.text_field :identifier, class: 'form-control admin_product_name', placeholder: 'Enter name' , required: 'true'%>
+                            </div>
+                            <div class="form-group">
+                                <%=f.label :name %>
+                                <%=f.text_field :name ,class: 'form-control admin_product_name', placeholder: 'Enter name' , required: 'true'%>
+                            </div>
+                            <div class="form-group">
+                                <%=f.label :key_points %>
+                                <%=f.cktext_area :key_points ,class: 'form-control', placeholder: 'KeyPoints' , required: 'true', size: '50x10', ckeditor: { language: 'en'} %>
+                            </div>
+                            <div class="form-group">
+                                <%=f.label :description %>
+                                <%=f.cktext_area :description ,class: 'form-control', placeholder: 'describe' , required: 'true', size: '50x10', ckeditor: { language: 'en'} %>
+                            </div>
+                            <div class="form-group">
+                                 <%= f.label :Brand %>
+                                 <%= f.select "brand_id", options_from_collection_for_select(Brand.all, :id,:name,f.object.brand_id),{ prompt: 'Select a Brand'} ,:class=> 'form-control select', :id=> 'select',:onchange => 'get_brands(this.value)' %>
+                            </div>
+                            <div class="form-group">
+                                <%=f.label :condition%>
+                                <%= f.select :condition, options_for_select([["New", "New"], ["Old", "Old"]]), {},{:class=> 'select form-control', :id => 'vendor_sizes'}%>
+                            </div>
+                            <div class="form-group">
+                                <%=f.label :price %>
+                                <%=f.number_field :price ,class: 'form-control', placeholder: 'Enter Price' , required: 'true', min: '1' ,max: '2147483646'%>
+                            </div>
+                            
+                            <div class="form-group">
+                                <%=f.label :discounted_price%>
+                                <%=f.number_field :discounted_price ,class: 'form-control', placeholder: 'Discounted Price', min: '1' ,max: '2147483646' %>
+                            </div>
+                            <div class="form-group">
+                                <%=f.label :quantity%>
+                                <%=f.number_field :quantity, class: 'form-control', placeholder: 'Quantity' , required: 'true'%>
+                            </div>
+                            <div class="form-group">
+                                <%=f.label :delivery %>
+                                <%=f.number_field :delivery ,class: 'form-control', placeholder: 'Enter Price' , required: 'true', min: '0' ,max: '2147483646'%>
+                            </div>
+                            <div class="form-group">
+                                <%=f.label :review_video_url%>
+                                <%=f.text_field :video_url ,class: 'form-control', placeholder: 'Video Url'%>
+                            </div>
+                            <div class="form-group">
+                                <%=f.label :pdf %>
+                                <% if @admin_product.pdf.present? %>
+                                    <%= @admin_product.pdf_file_name %>
+                                <% end %>
+                                <%=f.file_field :pdf ,class: 'form-control', placeholder: 'Pdf'%>
+                            </div>
+                            <%= render :partial =>'image', :locals => {f: f}%>
+                            <br>
+                            <div class="form-group">
+                                <%= f.label :Previous_Images %><br>
+                                <div class="box_image">
+                                    <div class="box_content">
+                                        <% if @admin_product.images.present? %>
+                                            <% @admin_product.images.each do |pimage| %>
+                                                <%= image_tag(asset_path (pimage.avatar.url(:thumbnail) rescue Admin::Product.default_image)) %>
+                                                <div class="overlay">
+                                                    <%= link_to admin_product_image_path(@admin_product, pimage.id), method: :delete, data: { confirm: 'Are you sure?' }, class:"delete_image" do %>
+                                                        <i class="fa fa-times"></i>
+                                                    <% end %>
+                                                </div>
+                                            <% end %>
+                                        <% else %>
+                                            <%= image_tag(asset_path (Admin::Product.default_image)) %>
+                                        <% end %>
+                                    </div>
+                                </div>
+                            </div>
+                          
+                            <%if current_user.has_role? :superadmin%>
+                            <div class="form-group">
+                               <%= f.label :Vendor %>
+                               <%= f.collection_select 'user_id', User.all, :id, :name, {:selected => @admin_product.user.id}, { required: true, class: 'form-control select' } %>
+                               <%#= f.select "user_id", options_from_collection_for_select(User.all, :id,:name,f.object.user_id),{ prompt: 'Select a Vendor', require: 'true'} ,:class=> 'form-control select', :id=> 'select',:onchange => 'get_vendors(this.value)'  %>
+                            </div>
+                            <%end%>
+
+                            <div class="form-group">
+                                <%= f.label :sizes %>
+                                <%= f.select :size_ids, options_from_collection_for_select(current_user.sizes, :id, :name, f.object.size_ids), { include_blank: false }, multiple: true, class: 'select form-control', id: 'vendor_sizes' %>
+                            </div>
+
+                            <div class="form-group">
+                                <%= f.label :colors %>
+                                <%= f.select :color_ids, options_from_collection_for_select(current_user.colors, :id, :name, f.object.size_ids), { include_blank: false }, multiple: true, class: 'select form-control', id: 'vendor_colors' %>
+                            </div>
+
+                            <div class="form-group">
+                                <%= f.label :categories %>
+                                <%= f.select :category_ids, options_from_collection_for_select(@categories, :id, :full_name, f.object.category_ids), { include_blank: false }, multiple: true, class: 'select form-control', id: 'vendor_categories', required: 'true'%>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Featured Product</label>
+                                <div class="checkbox">
+                                    <label>
+                                        <%= f.check_box :featured %> Featured <br />
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Home Page</label>
+                                <div class="checkbox">
+                                    <label>
+                                        <%= f.check_box :homepage %> Show On Home Page <br />
+                                    </label>
+                                </div>
+                            </div>
+                            
+
+                            <div><p><%= f.submit 'Submit', class: "btn btn-default" %>
+                            
+                            <button type="reset" class="btn btn-default">Reset Button</button></p></div>
+                        <%end%>
+                    </div>
+                    <!-- /.col-lg-6 (nested) -->
+                    
+                </div>
+                <!-- /.row (nested) -->
+            </div>
+            <!-- /.panel-body -->
+        </div>
+        <!-- /.panel -->
+    </div>
+    <!-- /.col-lg-12 -->
+</div>
+<!-- /.row -->

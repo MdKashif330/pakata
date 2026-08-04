@@ -1,0 +1,43 @@
+<div id="product-comments-block-tab">
+
+<% @product.reviews.each do |review| %>
+
+<div>
+
+<%= review.comment %>
+
+</div>
+<div class="rating-icon">
+<%if  review.rate >= 1%>
+<i class="fa fa-star fill_star"></i>
+<%else%>
+<i class="fa fa-star"></i>
+<%end%>
+
+<%if  review.rate >= 2%>
+<i class="fa fa-star fill_star"></i>
+<%else%>
+<i class="fa fa-star"></i>
+<%end%>
+
+<%if  review.rate >= 3%>
+<i class="fa fa-star fill_star"></i>
+<%else%>
+<i class="fa fa-star"></i>
+<%end%>
+
+<%if  review.rate >= 4%>
+<i class="fa fa-star fill_star"></i>
+<%else%>
+<i class="fa fa-star"></i>
+<%end%>
+
+<%if  review.rate >= 5%>
+<i class="fa fa-star fill_star"></i>
+<%else%>
+<i class="fa fa-star"></i>
+<%end%>
+
+</div><br>
+
+<%end %>

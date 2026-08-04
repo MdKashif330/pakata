@@ -1,0 +1,102 @@
+<% @order = @current_order%>
+<div class="ps-page--simple">
+    <div class="ps-checkout ps-section--shopping">
+        <div class="container">
+            <div class="ps-section__header">
+                <h1>Checkout details</h1>
+            </div>
+            <div class="ps-section__content">
+                <%= form_for @order, :url => checkout_details_path, html: {"data-parsley-validate" => true} do |f| %>
+                <div class="row">
+                    <div class="col-xl-7 col-lg-8 col-md-12 col-sm-12">
+                        <div class="ps-form__billing-info page-checkout-details">
+                            <h3 class="ps-form__heading">Contact Details</h3>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label><strong>Mobile Number</strong>: </label>
+                                    <%=current_customer.mobile_number rescue @current_order.phone%>
+                                </div>
+                                <div class="col-md-6">
+                                    <label><strong>Phone Number</strong></label>
+                                    <%=@current_order.phone rescue 'NILL'%>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ps-form__billing-info page-checkout-details">
+                            <h3 class="ps-form__heading">Shipping Address</h3>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label><strong>Address</strong>: </label>
+                                    <%=@current_order.address.address rescue ''%>
+                                </div>
+                                <div class="col-md-6">
+                                    <label><strong>City</strong></label>
+                                    <%=@current_order.address.city rescue ''%>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label><strong>State</strong>: </label>
+                                    <%=@current_order.address.country_state rescue ''%>
+                                </div>
+                                <div class="col-md-6">
+                                    <label><strong>Country</strong></label>
+                                    <%=@current_order.address.country rescue ''%>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <% if @current_order and @current_order.line_items.present? %>
+                    <div class="col-xl-5 col-lg-4 col-md-12 col-sm-12  ">
+                        <div class="ps-form__total">
+                            <h3 class="ps-form__heading">Your Order Summary</h3>
+                            <div class="content">
+                                <div class="ps-block--checkout-total">
+                                    <div class="ps-block__header">
+                                        <p>Product</p>
+                                        <p>Total</p>
+                                    </div>
+                                    <div class="ps-block__content">
+                                        <table class="table ps-block__products">
+                                            <tbody>
+                                                <% @current_order.line_items.each do |item| %>
+                                                <tr>
+                                                    <td><a href="<%=product_path(item.product.slug)%>"><%= item.get_name %> × <%= item.quantity %></a>
+                                                        <p>Sold By: <strong><%= item.product.store_name %></strong></p>
+                                                    </td>
+                                                    <td><%= show_price(item.price) %></td>
+                                                </tr>
+                                                <% end %>
+                                            </tbody>
+                                        </table>
+                                        <h4 class="ps-block__title">Subtotal <span><%= show_price(@current_order.sub_total) %></span></h4>
+                                        <div class="ps-block__shippings">
+                                            <% @current_order.stores.each do |store| %>
+                                            <figure>
+                                                <h4><%= store.name %> Shipping</h4>
+                                                <% if @current_order.get_delivery(store) == 0 %>
+                                                    <p>Free Shipping</p>
+                                                <%else%>
+                                                    <p><%= @current_order.get_delivery(store)%> shipping</p>
+                                                <%end%>
+                                            </figure>
+                                            <hr>
+                                            <% end %>
+                                        </div>
+                                        <h3>Total <span><%= show_price(@current_order.total_price)%></span></h3>
+                                    </div>
+                                </div>
+                                <a href="/checkout/confirmationpage" class="ps-btn">Complete Order</a>
+                                <%= link_to 'Cancel Order', order_path(@current_order), method: :delete, data: { confirm: 'Are you sure?' } ,class: 'ps-btn'%>
+                            </div>
+                        </div>
+                    </div>
+                    <% end%>
+
+                </div>
+                <% end %>
+            </div>
+        </div>
+    </div>
+</div>

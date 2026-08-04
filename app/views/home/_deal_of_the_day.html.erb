@@ -1,0 +1,73 @@
+<div class="ps-deal-of-day">
+    <div class="ps-container">
+        <div class="ps-section__header">
+            <div class="ps-block--countdown-deal">
+                <div class="ps-block__left">
+                    <h3>Deal of the day</h3>
+                </div>
+                <div class="ps-block__right">
+                    <figure>
+                        <figcaption>End in:</figcaption>
+                        <ul class="ps-countdown" data-time="July 21, 2021 15:37:25">
+                            <li><span class="days"></span></li>
+                            <li><span class="hours"></span></li>
+                            <li><span class="minutes"></span></li>
+                            <li><span class="seconds"></span></li>
+                        </ul>
+                    </figure>
+                </div>
+            </div><a href="/products">View all</a>
+        </div>
+        <div class="ps-section__content">
+            <% if products.present? %>
+            <div class="ps-carousel--nav owl-slider" data-owl-auto="true" data-owl-loop="true" data-owl-speed="5000" data-owl-gap="30" data-owl-nav="true" data-owl-dots="true" data-owl-item="5" data-owl-item-xs="2" data-owl-item-sm="3" data-owl-item-md="4" data-owl-item-lg="4" data-owl-item-xl="5" data-owl-duration="1000" data-owl-mousedrag="on">
+                <% products.each do |product| %>
+                <div class="ps-product ps-product--inner">
+                    <div class="ps-product__thumbnail">
+                        <a href="<%=product_path(product.slug)%>">
+                            <%= image_tag(asset_path (product.images.first.avatar.url(:large) rescue Admin::Product.default_image)) %>
+                        </a>
+                        <% if product.discounted_price? %>
+                        <div class="ps-product__badge">-<%= product.discount_percentage %>%</div>
+                        <% end %>
+                        <!--
+                        <div class="ps-product__badge hot">hot</div>
+                        <div class="ps-product__badge out-stock">Out Of Stock</div>
+                        -->
+                        <ul class="ps-product__actions">
+                            <li><a class="<%= product.slug %>" data-placement="top" title="Quick View" onclick="getProductDetail(this)"><i class="icon-eye"></i></a></li>
+                            <li><a href="<%=product_path(product.slug)%>" data-toggle="tooltip" data-placement="top" title="Read More"><i class="icon-bag2"></i></a></li>
+                            <li><a href="#" data-toggle="tooltip" data-placement="top" title="Add to Whishlist"><i class="icon-heart"></i></a></li>
+                            <li><a href="#" data-toggle="tooltip" data-placement="top" title="Compare"><i class="icon-chart-bars"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="ps-product__container"><a class="ps-product__vendor" href="#"><%= product.store.name%></a>
+                        <div class="ps-product__content"><a class="ps-product__title" href="<%=product_path(product.slug)%>"><%= product.name %></a>
+                            <div class="ps-product__rating">
+                                <select class="ps-rating" data-read-only="true">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="4">5</option>
+                                </select><span>01</span>
+                            </div>
+                            <p class="ps-product__price sale">
+                                <%= show_price(product.display_price) %>
+                                <% if product.discounted_price? %>
+                                <del><%= show_price(product.price) %></del>
+                                <% end %>
+                            </p>
+                            <div class="ps-product__progress-bar ps-progress" data-value="10">
+                                <div class="ps-progress__value"><span></span></div>
+                                <p>left:<%= product.quantity%></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <% end %>
+            </div>
+            <% end %>
+        </div>
+    </div>
+</div>

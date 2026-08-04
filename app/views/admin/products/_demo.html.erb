@@ -1,0 +1,13 @@
+<div class="form-group">s
+  Previous_Images<br>
+  <% f.object.images.each do |img| %>
+
+    <% unless f.object.new_record? %>
+    <div class = "image_<%=img.id%>" >
+      <%= link_to image_tag(img.avatar.url(:thumbnail)), 
+                  img.avatar.url(:original) %>
+    <%= link_to 'x', delete_image_admin_products_path(image_id: img.id,product_id: f.object.id), :remote => true %>
+</div>
+    <% end %>
+  <% end %>
+</div>

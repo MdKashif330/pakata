@@ -1,0 +1,39 @@
+<table class="table ps-table--shopping-cart">
+    <thead>
+        <tr>
+            <th>Product name</th>
+            <th>PRICE</th>
+            <th>QUANTITY</th>
+            <th>TOTAL</th>
+            <th>ACTIONS</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% order.line_items.each do |item| %>
+        <tr>
+            <td>
+                <div class="ps-product--cart">
+                    <div class="ps-product__thumbnail"><a href="<%=product_path(item.product.id)%>"><img src="<%= item.get_image %>" alt=""></a></div>
+                    <div class="ps-product__content"><a href="<%=product_path(item.product.id)%>"><%= item.get_name %></a>
+                        <p>Sold By: <strong><%= item.product.store_name %></strong></p>
+                    </div>
+                </div>
+            </td>
+            <td class="price"><%= show_price(item.price)%></td>
+            <td>
+                <div class="form-group--number">
+                    <!--<button class="up qtybutton"><i class="fa fa-plus"></i></button>
+                                        <button class="down qtybutton"><i class="fa fa-minus"></i></button>-->
+                    <input id="product_quantity" onchange="quantitychange(this.value, <%= item.id%>)" class="form-control" type="number" min="1" max="2147483646" value="<%= item.quantity %>">
+                </div>
+            </td>
+            <td><%= show_price(item.total)%></td>
+            <td>
+                <%= link_to cart_path(item), method: :delete, confirm: 'Delete?', class: 'remove-item', 'data-message' => 'Are you sure?', 'data-severity' => 'danger', :remote => true do %>
+                <i class="icon-cross"></i>
+                <%end%>
+            </td>
+        </tr>
+        <% end %>
+    </tbody>
+</table>

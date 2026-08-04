@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<%= render :partial => "/shared/head" %>
+
+<body>
+    <!-- <p id="demo"></p> -->
+    <%= render :partial => "/shared/header" %>
+    <%= render :partial => "/shared/mobile_sidebar" %>
+    <%= render :partial => "/shared/breadcrums" %>
+    <%= yield %>
+    <%= render :partial => "/shared/footer" %>
+    <%= render 'shared/flash_toastr' %>
+    <%= render :partial => "/shared/modals" %>
+</body>
+
+</html>

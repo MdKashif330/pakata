@@ -1,0 +1,2 @@
+class Searchkeyword < ApplicationRecord
+end

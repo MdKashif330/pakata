@@ -1,0 +1,12 @@
+<div id="homepage-3">
+    <%= render partial: 'slider'%>
+    <%= render partial: 'feature_set'%>
+    <%= render partial: 'promotions'%>
+
+    <%= render partial: "deal_of_the_day", locals: {
+            products: @test_products
+        }
+    %>
+
+    <%= render partial: 'root_category_products' %>
+</div>

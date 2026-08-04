@@ -1,0 +1,26 @@
+<div class="ps-product-list ps-product-list--2 ps-more-categories">
+    <div class="ps-section__header">
+        <h3><%= title %></h3>
+        <ul class="ps-section__links">
+            <% top_categories.each do |category| %>
+            <li><a href="products?category_id=<%= category.slug %>"><%= category.name %></a></li>
+            <% end %>
+        </ul>
+    </div>
+    <div class="ps-section__content">
+        <% categories[0..4].each do |parent_cat| %>
+        <div class="ps-block--category-vertical">
+            <div class="ps-block__thumbnail"><img src="assets/theme/categories/shop/3.jpg" alt=""></div>
+            <div class="ps-block__content">
+                <h4><%= parent_cat.name %></h4>
+                <ul>
+                    <% parent_cat.children[0..5].each do |category| %>
+                    <li><a href="products?category_id=<%= category.slug %>"><%= category.name %></a></li>
+                    <% end %>
+                </ul>
+                <a href="#">Shop All</a>
+            </div>
+        </div>
+        <% end %>
+    </div>
+</div>

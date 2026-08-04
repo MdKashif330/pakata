@@ -1,0 +1,33 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  database: <%= ENV.fetch("DB_NAME") { "pakata_development" } %>
+  username: <%= ENV.fetch("DB_USER") { "kashif" } %>
+  password: <%= ENV.fetch("DB_PASS") { "kashif123" } %>
+  host: <%= ENV.fetch("DB_HOST") { "localhost" } %>
+  port: <%= ENV.fetch("DB_PORT") { 5432 } %>
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+  database: <%= ENV.fetch("DB_NAME") { "pakata" } %>_test
+
+production:
+  primary: &primary_production
+    <<: *default
+    database: <%= ENV.fetch("DB_NAME") { "pakata_production" } %>
+  cache:
+    <<: *primary_production
+    database: <%= ENV.fetch("DB_NAME") { "pakata_production" } %>_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: <%= ENV.fetch("DB_NAME") { "pakata_production" } %>_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: <%= ENV.fetch("DB_NAME") { "pakata_production" } %>_cable
+    migrations_paths: db/cable_migrate

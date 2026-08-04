@@ -1,0 +1,58 @@
+<div class="ps-section--default <%= section_classes %>">
+    <div class="ps-section__header">
+        <h3><%= title %></h3>
+    </div>
+    <div class="ps-section__content">
+        <div class="row">
+            <% products.each do |product| %>
+            <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6 ">
+                <div class="ps-product related_product_listing">
+                    <div class="ps-product__thumbnail">
+                        <a href="<%=product_path(product.slug)%>">
+                            <img src="<%= product.images.first.avatar.url(:original) rescue ''%>" alt="">
+                        </a>
+                        <div class="ps-product__badge">-<%= product.discount_percentage%>%</div>
+                        <!--
+                            <div class="ps-product__badge hot">hot</div>
+                            <div class="ps-product__badge out-stock">Out Of Stock</div>
+                        -->
+                        <ul class="ps-product__actions">
+                            <li><a class="<%= product.slug %>" data-placement="top" title="Quick View" onclick="getProductDetail(this)"><i class="icon-eye"></i></a></li>
+                            <li><a href="#" data-toggle="tooltip" data-placement="top" title="Read More"><i class="icon-bag2"></i></a></li>
+                            <li><a href="#" data-toggle="tooltip" data-placement="top" title="Add to Whishlist"><i class="icon-heart"></i></a></li>
+                            <li><a href="#" data-toggle="tooltip" data-placement="top" title="Compare"><i class="icon-chart-bars"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="ps-product__container"><a class="ps-product__vendor" href="#"><%= product.store.name%></a>
+                        <div class="ps-product__content"><a class="ps-product__title" href="<%=product_path(product.slug)%>"><%= product.name %></a>
+                            <div class="ps-product__rating">
+                                <select class="ps-rating" data-read-only="true">
+                                    <option value="1">1</option>
+                                    <option value="1">2</option>
+                                    <option value="1">3</option>
+                                    <option value="1">4</option>
+                                    <option value="2">5</option>
+                                </select><span>01</span>
+                            </div>
+                            <p class="ps-product__price sale">
+                                <%= show_price(product.display_price) %>
+                                <% if product.discounted_price? %>
+                                <del><%= show_price(product.price) %></del>
+                                <% end %>
+                            </p>
+                        </div>
+                        <div class="ps-product__content hover"><a class="ps-product__title" href="<%=product_path(product.slug)%>"><%= product.name %></a>
+                            <p class="ps-product__price sale">
+                                <%= show_price(product.display_price) %>
+                                <% if product.discounted_price? %>
+                                <del><%= show_price(product.price) %></del>
+                                <% end %>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <% end %>
+        </div>
+    </div>
+</div>

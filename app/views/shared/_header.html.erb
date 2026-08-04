@@ -1,0 +1,346 @@
+<% if @display_promotions.present? %>
+<div class="ps-block--promotion-header bg--cover" data-background="<%= asset_path 'theme/promotions/header-promotion.jpg'%>">
+    <div class="container">
+        <div class="ps-block__left">
+            <h3>20%</h3>
+            <figure>
+                <p>Discount</p>
+                <h4>For Books Of March</h4>
+            </figure>
+        </div>
+        <div class="ps-block__center">
+            <p>Enter Promotion<span>Sale2020</span></p>
+        </div><a class="ps-btn ps-btn--sm" href="#">Shop now</a>
+    </div>
+</div>
+<% end %>
+
+<% if @product_info_header_sticky.present? %>
+<header class="header header--product" data-sticky="true">
+    <nav class="navigation">
+        <div class="container">
+            <% if @product.present? %>
+            <article class="ps-product--header-sticky">
+                <div class="ps-product__thumbnail"><%= image_tag(asset_path (@product.images.first.avatar.url(:large) rescue Admin::Product.default_image)) %></div>
+                <div class="ps-product__wrapper">
+                    <div class="ps-product__content"><a class="ps-product__title" href="#"><%= @product.name %></a>
+                        <ul class="ps-tab-list">
+                            <li class="active"><a href="#tab-1">Description</a></li>
+                            <li><a href="#tab-2">Specification</a></li>
+                            <li><a href="#tab-4">Reviews (1)</a></li>
+                            <li><a href="#tab-6">More Offers</a></li>
+                        </ul>
+                    </div>
+                    <div class="ps-product__shopping">
+                        <span class="ps-product__price">
+                            <%if @product.discounted_price.present?%>
+                            <span><%= show_price(@product.discounted_price) %></span>
+                            <del><%= show_price(@product.price)%></del>
+                            <%else%>
+                            <span><%= show_price(@product.price) %></span>
+                            <%end%>
+                        </span>
+                        <a class="ps-btn" href="#" onclick="add_cart_line_item(event, <%= @product.id%>)"> Add to Cart</a>
+                    </div>
+                </div>
+            </article>
+            <% end %>
+        </div>
+    </nav>
+</header>
+<% end %>
+
+<% if @header_type == 'narrow-white' %>
+<header class="header header--standard header--market-place-1" data-sticky="<%= @main_header_sticky.present? %>">
+    <div class="header__top">
+        <div class="container">
+            <div class="header__left">
+                <p>Welcome to <%= business_name %> !</p>
+            </div>
+            <div class="header__right">
+                <ul class="header__top-links">
+                    <li><a href="#">Become a seller</a></li>
+                    <li>
+                        <div class="ps-dropdown"><a href="#">US Dollar</a>
+                            <ul class="ps-dropdown-menu">
+                                <li><a href="#">Us Dollar</a></li>
+                                <li><a href="#">Euro</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="ps-dropdown language"><a href="#"><%= image_tag(asset_path 'theme/flag/en.png') %>English</a>
+                            <ul class="ps-dropdown-menu">
+                                <li><a href="#"><%= image_tag(asset_path 'theme/flag/germany.png') %> Germany</a></li>
+                                <li><a href="#"><%= image_tag(asset_path 'theme/flag/fr.png') %> France</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <!-- currency was here -->
+
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="header__content">
+        <div class="container">
+            <div class="header__content-left">
+                <%= render partial: "shared/menu_product_categories", locals: {
+                        categories: @parent_categories,
+                        title: 'Shop by Categories'
+                    }
+                %>
+                <a class="ps-logo" href="/"><%= image_tag(asset_path logo_location_path) %></a>
+            </div>
+            <div class="header__content-center">
+                <%= render partial: "shared/search_form", locals: {
+                        categories: @parent_categories,
+                    }
+                %>
+            </div>
+            <div class="header__content-right">
+                <div class="header__actions"><a title="Whishlist" class="header__extra" href="whishlist.html"><i class="icon-heart"></i><span><i>0</i></span></a>
+                    <div class="web_cart_details">
+                        <%= render partial: "shared/web_cart_details", locals: {
+                                order: @current_order
+                            }
+                        %>
+                    </div>
+                    <div class="ps-block--user-header">
+                        <div class="ps-block__left"><i class="icon-user"></i></div>
+                        <div class="ps-block__right">
+                        <% if customer_signed_in? %>
+                        <%= link_to 'Logout' , destroy_customer_session_path %>
+                        <% else %>
+                        <%= link_to 'Login' , new_customer_session_path  %>
+                        <%= link_to 'Register' , new_customer_registration_path  %>
+                        <%end%>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <nav class="navigation">
+        <div class="container">
+            <div class="navigation__left">
+                <%= render partial: "shared/menu_product_categories", locals: {
+                        categories: @parent_categories,
+                        title: 'Shop by Categories'
+                    }
+                %>
+            </div>
+            <div class="navigation__right">
+                <ul class="menu">
+                    <li class="current-menu-item"><a href="/">Home</a><span class="sub-toggle"></span></li>
+                    <li class="menu-item-has-children has-mega-menu"><a href="#">Vendors</a><span class="sub-toggle"></span>
+                        <%= render partial: "shared/dropdown_menu", locals: {
+                                list: []
+                            }
+                        %>
+                    </li>
+                    <li class="current-menu-item"><a href="/contact-us">About Us</a><span class="sub-toggle"></span>
+                    </li>
+                    <li class="current-menu-item"><a href="/contact-us">Support</a><span class="sub-toggle"></span>
+                    </li>
+                </ul>
+                <div class="ps-block--header-hotline inline">
+                    <p>
+                        <i class="fa fa-whatsapp"></i>
+                        <%= business_mobile_text %>
+                            <strong>
+                            <a href= "https://wa.me/<%= whatsapp_mobile_number %>">     
+                            <%= business_mobile_number %>
+                            </strong>
+                            </a>
+                            <br>
+                        <i class="fa fa-whatsapp"></i>
+                        <% if business_office_text.present? %>
+                        <%= business_office_text %>
+                            <strong>
+                            <a href= "https://wa.me/<%= whatsapp_office_number %>">
+                            <%= business_office_number %>
+                            </a>
+                            </strong>
+                        <% end %>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+<% end %>
+
+<% if @header_type == 'wide-yellow' %>
+<header class="header header--1" data-sticky="<%= @product_info_header_sticky.blank? %>">
+    <div class="header__top">
+        <div class="ps-container">
+            <div class="header__left">
+                <%= render partial: "shared/menu_product_categories", locals: {
+                        categories: @parent_categories,
+                        title: 'Shop by Categories'
+                    }
+                %>
+                <a class="ps-logo" href="/"><%= image_tag(asset_path logo_location_path) %></a>
+            </div>
+            <div class="header__center">
+                <%= render partial: "shared/search_form", locals: {
+                        categories: @parent_categories,
+                    }
+                %>
+            </div>
+            <div class="header__right">
+                <div class="header__actions"><a class="header__extra" href="#"><i class="icon-chart-bars"></i><span><i>0</i></span></a><a class="header__extra" href="#"><i class="icon-heart"></i><span><i>0</i></span></a>
+                    <div class="web_cart_details">
+                        <%= render partial: "shared/web_cart_details", locals: {
+                                order: @current_order
+                            }
+                        %>
+                    </div>
+                    <div class="ps-block--user-header">
+                        <div class="ps-block__left"><i class="icon-user"></i></div>
+                        <div class="ps-block__right">
+                        <% if customer_signed_in? %>
+                       <%= link_to 'Logout' , destroy_customer_session_path %>
+                        <% else %>
+                        <%= link_to 'Login' , new_customer_session_path  %>
+                        <%= link_to 'Register' , new_customer_registration_path  %>
+                        <%end%>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <nav class="navigation">
+        <div class="container">
+            <div class="navigation__left">
+                <%= render partial: "shared/menu_product_categories", locals: {
+                        categories: @parent_categories,
+                        title: 'Shop by Categories'
+                    }
+                %>
+            </div>
+            <div class="navigation__right">
+                <ul class="menu">
+                    <li class="current-menu-item"><a href="/">Home</a><span class="sub-toggle"></span>
+                    </li>
+
+                    <li class="menu-item-has-children has-mega-menu"><a href="#">Vendors</a><span class="sub-toggle"></span>
+                        <%= render partial: "shared/dropdown_menu", locals: {
+                                list: []
+                            }
+                        %>
+                    </li>
+                    <li class="current-menu-item"><a href="/contact-us">About Us</a><span class="sub-toggle"></span>
+                    </li>
+                    <li class="current-menu-item"><a href="/contact-us">Support</a><span class="sub-toggle"></span>
+                    </li>
+                </ul>
+                <div class="ps-block--header-hotline inline">
+                    <p>
+                        <i class="fa fa-whatsapp"></i>
+                        <%= business_mobile_text %>
+                            <strong> 
+                            <a href= "https://wa.me/<%= whatsapp_mobile_number %>">
+                            <%= business_mobile_number %>
+                            </a>
+                            </strong>
+                        <br>
+                        <i class="fa fa-whatsapp"></i>
+                        <% if business_office_text.present? %>
+                        <%= business_office_text %>
+                            <strong>
+                            <a href= "https://wa.me/<%= whatsapp_office_number %>">
+                            <%= business_office_number %>
+                            </a>
+                            </strong>
+                        <% end %>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+<% end %>
+
+<% if @navigation_mobile_header.present? %>
+<header class="header header--mobile header--mobile-product" data-sticky="true">
+    <div class="navigation--mobile">
+        <div class="navigation__left"><a class="header__back" href="/categories"><i class="icon-chevron-left"></i><strong>Back to Categories</strong></a></div>
+        <div class="navigation__right">
+            <div class="header__actions">
+                <div class="mobile_cart_details">
+                    <%= render partial: "shared/mobile_cart_details", locals: {
+                            order: @current_order
+                        }
+                    %>
+                </div>
+                <div class="ps-block--user-header">
+                    <div class="ps-block__left"><i class="icon-user"></i></div>
+                    <div class="ps-block__right">
+                    <% if customer_signed_in? %>
+                        <%= link_to 'Logout' , destroy_customer_session_path %>
+                        <% else %>
+                        <%= link_to 'Login' , new_customer_session_path  %>
+                        <%= link_to 'Register' , new_customer_registration_path  %>
+                        <%end%>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<% end %>
+
+<% if @navigation_mobile_header.blank? %>
+<header class="header header--mobile" data-sticky="true">
+    <div class="header__top">
+        <div class="header__left">
+            <p>Welcome to <%= business_name %> !</p>
+        </div>
+        <div class="header__right">
+            <ul class="navigation__extra">
+                <li><a href="#">Become a seller</a></li>
+                <!-- Currency and language converter was here -->
+            </ul>
+        </div>
+    </div>
+    <div class="navigation--mobile">
+        <div class="navigation__left"><a class="ps-logo" href="/"><%= image_tag(asset_path logo_location_path) %></a></div>
+        <div class="navigation__right">
+            <div class="header__actions">
+                <div class="mobile_cart_details">
+                    <%= render partial: "shared/mobile_cart_details", locals: {
+                            order: @current_order
+                        }
+                    %>
+                </div>
+                <div class="ps-block--user-header">
+                    <div class="ps-block__left"><i class="icon-user"></i></div>
+                    <div class="ps-block__right">
+                        <% if customer_signed_in? %>
+                        <%= link_to 'Logout' , destroy_customer_session_path  %>
+                        <% else %>
+                        <%= link_to 'Login' , new_customer_session_path  %>
+                        <%= link_to 'Register' , new_customer_registration_path  %>
+                        <%end%>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ps-search--mobile">
+        <%= render partial: "shared/search_form", locals: {
+                categories: []
+            }
+        %>
+    </div>
+</header>
+<% end %>
+
+
+<nav class="navigation--mobile-product">
+    <a class="ps-btn ps-btn--black" href="/carts">Add to cart</a>
+    <a class="ps-btn" href="/checkout">Buy Now</a>
+</nav>

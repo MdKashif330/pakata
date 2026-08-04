@@ -1,0 +1,43 @@
+<% if @breadcrums.length > 0 %>
+
+<% if @header_kind == 'narrow' %>
+<div class="ps-breadcrumb">
+    <div class="container">
+        <ul class="breadcrumb">
+            <% @breadcrums.each do |crum| %>
+            <li>
+                <% if crum[:url].present? %>
+                <a href="<%= crum[:url]%>">
+                    <%= crum[:text]%>
+                </a>
+                <% else %>
+                <%= crum[:text]%>
+                <% end %>
+            </li>
+            <% end %>
+        </ul>
+    </div>
+</div>
+<% end %>
+
+<% if@header_kind == 'wide' %>
+<div class="ps-breadcrumb">
+    <div class="ps-container">
+        <ul class="breadcrumb">
+            <% @breadcrums.each do |crum| %>
+            <li>
+                <% if crum[:url].present? %>
+                <a href="<%= crum[:url]%>">
+                    <%= crum[:text]%>
+                </a>
+                <% else %>
+                <%= crum[:text]%>
+                <% end %>
+            </li>
+            <% end %>
+        </ul>
+    </div>
+</div>
+<% end %>
+
+<% end %>

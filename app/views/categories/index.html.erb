@@ -1,0 +1,77 @@
+<div class="ps-page--shop" id="shop-categories">
+    <div class="container">
+        <div class="ps-catalog-top padding_25">
+            <div class="row">
+                <div class="col-xl-3 col-lg-12 col-md-12 col-sm-12 col-12 ">
+                    <div class="ps-block--menu-categories" data-mh="catalog-top">
+                        <div class="ps-block__header">
+                            <h3>Top Categories</h3>
+                        </div>
+                        <div class="ps-block__content">
+                            <ul class="ps-list--menu-cateogories">
+                                <% @parent_categories[0..5].each do |parent_cat| %>
+                                <li class="menu-item-has-children"><a href="products?category_id=<%= parent_cat.slug %>"><%= parent_cat.name %></a>
+                                    <% if parent_cat.children.length > 0 %>
+                                    <ul class="sub-menu">
+                                        <% parent_cat.children.each do |first_sub_cat| %>
+                                        <li><a href="products?category_id=<%= first_sub_cat.slug %>"><%= first_sub_cat.name %></a></li>
+                                        <% end %>
+                                    </ul>
+                                    <% end %>
+                                </li>
+                                <% end %>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-9 col-lg-12 col-md-12 col-sm-12 col-12 ">
+                    <div class="ps-block--categories-grid" data-mh="catalog-top">
+                        <% @parent_categories[0..5].each do |parent_cat| %>
+                        <div class="ps-block--category-2" data-mh="categories">
+                            <div class="ps-block__thumbnail"><img src="assets/theme/categories/shop/1.jpg" alt=""></div>
+                            <div class="ps-block__content">
+                                <h4><%= parent_cat.name %></h4>
+                                <% if parent_cat.children.length > 0 %>
+                                <ul>
+                                    <% parent_cat.children[0..5].each do |first_sub_cat| %>
+                                    <li><a href="products?category_id=<%= first_sub_cat.slug %>"><%= first_sub_cat.name %></a></li>
+                                    <% end %>
+                                </ul>
+                                <% end %>
+                                <a href="#">Shop All</a>
+                            </div>
+                        </div>
+                        <% end %>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <%= render partial: "products/listing/full_section", locals: {
+                title: 'Best Seller Items',
+                products: @products,
+                categories: []
+            }
+        %>
+
+        <%= render partial: "products/listing/full_section", locals: {
+                title: 'Recommended Items',
+                products: @products,
+                categories: []
+            }
+        %>
+
+        <% @parent_categories.each do |parent_cat| %>
+        <%= render partial: "categories/box", locals: {
+                category: parent_cat
+            }
+        %>
+        <% end %>
+
+        <%= render partial: "categories/section", locals: {
+                title: 'Best Seller Items',
+                top_categories: [],
+                categories: @parent_categories
+            }
+        %>
+    </div>
+</div>

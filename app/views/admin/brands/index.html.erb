@@ -1,0 +1,35 @@
+<div class="row">
+    <div class="col-lg-12">
+        <h1 class="page-header"><%= t 'admin.allbrands'%></h1>
+    </div>
+    <!-- /.col-lg-12 -->
+</div>
+<!-- /.row -->
+<div class="row">
+    <div class="col-lg-12">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <%= t 'admin.brands'%>
+            </div>
+            <!-- /.panel-heading -->
+            <div class="panel-body">
+                <%=render :partial => 'brands'%>
+                <!-- /.table-responsive -->
+            </div>
+            <!-- /.panel-body -->
+        </div>
+        <!-- /.panel -->
+    </div>
+    <!-- /.col-lg-12 -->
+</div>
+<!-- /.row -->
+<script type="text/javascript">
+$('.btn-toggle').click(function () {
+  $(this).find('.btn').toggleClass('active')
+    if ($(this).find('.btn-primary').size() > 0) {
+        $(this).find('.btn').toggleClass('btn-primary')
+    }
+    $(this).find('.btn').toggleClass('btn-default')
+       
+});
+</script>
